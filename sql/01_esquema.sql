@@ -34,8 +34,9 @@ CREATE TABLE pf_prestamo (
 );
 CREATE TABLE pf_tarifa_multa (
   dias_desde NUMBER(5) PRIMARY KEY CHECK (dias_desde > 0),
-  dias_hasta NUMBER(5) NOT NULL CHECK (dias_hasta >= dias_desde),
-  valor NUMBER(12,2) NOT NULL CHECK (valor >= 0)
+  dias_hasta NUMBER(5) NOT NULL,
+  valor NUMBER(12,2) NOT NULL CHECK (valor >= 0),
+  CONSTRAINT pf_ck_rango_tarifa CHECK (dias_hasta >= dias_desde)
 );
 CREATE TABLE pf_rebaja_multa (
   carrera_id NUMBER(6) PRIMARY KEY REFERENCES pf_carrera(carrera_id),
