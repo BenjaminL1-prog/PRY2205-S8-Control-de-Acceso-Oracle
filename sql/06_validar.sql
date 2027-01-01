@@ -38,21 +38,21 @@ BEGIN
     EXECUTE IMMEDIATE 'UPDATE pf_prestamo SET fecha_entrega = NULL WHERE prestamo_id = 1';
     RAISE_APPLICATION_ERROR(-20011, 'El procesador pudo actualizar el origen');
   EXCEPTION WHEN OTHERS THEN
-    IF SQLCODE NOT IN (-1031, -942) THEN RAISE; END IF;
+    IF SQLCODE NOT IN (-1031, -942, -41900) THEN RAISE; END IF;
     DBMS_OUTPUT.PUT_LINE('OK: procesador no puede actualizar origen');
   END;
   BEGIN
     EXECUTE IMMEDIATE 'DELETE FROM pf_detalle WHERE prestamo_id = 1';
     RAISE_APPLICATION_ERROR(-20012, 'El procesador pudo borrar detalle');
   EXCEPTION WHEN OTHERS THEN
-    IF SQLCODE NOT IN (-1031, -942) THEN RAISE; END IF;
+    IF SQLCODE NOT IN (-1031, -942, -41900) THEN RAISE; END IF;
     DBMS_OUTPUT.PUT_LINE('OK: procesador no puede borrar detalle');
   END;
   BEGIN
     EXECUTE IMMEDIATE 'UPDATE pf_resumen_mensual SET total_multa = 0';
     RAISE_APPLICATION_ERROR(-20013, 'El procesador pudo actualizar resumen');
   EXCEPTION WHEN OTHERS THEN
-    IF SQLCODE NOT IN (-1031, -942, -42399, -1732) THEN RAISE; END IF;
+    IF SQLCODE NOT IN (-1031, -942, -41900, -42399, -1732) THEN RAISE; END IF;
     DBMS_OUTPUT.PUT_LINE('OK: resumen no modificable');
   END;
   ROLLBACK;
