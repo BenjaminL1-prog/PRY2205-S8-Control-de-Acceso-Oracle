@@ -1,0 +1,16 @@
+name: Validacion Oracle
+on:
+  push:
+    branches: [main, "portfolio/**"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar laboratorio con Oracle Database Free
+        run: bash scripts/validar-oracle.sh
