@@ -45,12 +45,11 @@ Utiliza una instancia **nueva, desechable y sin información real**.
 
 ### Opción A: Docker (recomendada para reproducibilidad)
 
-Requiere Docker, Bash y OpenSSL. Desde la rama propuesta:
+Requiere Docker, Bash y OpenSSL. Desde el repositorio:
 
 ```bash
 git clone https://github.com/BenjaminL1-prog/PRY2205-S8-Control-de-Acceso-Oracle.git
 cd PRY2205-S8-Control-de-Acceso-Oracle
-git switch portfolio/foundation
 bash scripts/validar-oracle.sh
 ```
 
@@ -111,8 +110,9 @@ confunde el número de devoluciones con el de alumnos distintos.
 y después de crear el índice `PF_IX_DET_PERIODO`. Se recopilan estadísticas
 en ambos escenarios. El optimizador decide si usa el índice.
 
-La muestra del laboratorio tiene solamente seis filas. No se afirma una
-mejora de rendimiento: el costo estimado no equivale a tiempo de ejecución.
+En la ejecución verificada, Oracle pasó de INDEX SKIP SCAN a INDEX RANGE SCAN
+sobre el nuevo índice. El costo total estimado fue 3 en ambos planes. La muestra
+tiene solamente seis filas, por lo que no se afirma una mejora de rendimiento: el costo estimado no equivale a tiempo de ejecución.
 Las observaciones previas de la evaluación original están documentadas en
 su archivo SQL, separadas de este laboratorio.
 
