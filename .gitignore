@@ -1,0 +1,6 @@
+*.log
+.env
+.env.*
+*.dmp
+*.trc
+*.zip
